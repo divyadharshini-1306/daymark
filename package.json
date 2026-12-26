@@ -1,0 +1,15 @@
+{
+  "name": "daymark",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DAYMARK — Minimal personal productivity platform (localhost full-stack learning project)",
+  "scripts": {
+    "dev:client": "npm --prefix client run dev",
+    "dev:server": "npm --prefix server run dev",
+    "dev:worker": "npm --prefix server run worker:dev",
+    "build:client": "npm --prefix client run build",
+    "test:client": "npm --prefix client run test",
+    "test:server": "npm --prefix server run test",
+    "install:all": "npm --prefix client install && npm --prefix server install"
+  }
+}

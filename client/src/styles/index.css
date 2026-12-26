@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Light Theme — primary pastel-blue */
+  --dm-bg: #F5F8FC;
+  --dm-sidebar: #FFFFFF;
+  --dm-card: #FFFFFF;
+  --dm-surface: #EAF1FA;
+  --dm-accent: #B9CDEB;
+  --dm-primary: #6387C5;
+  --dm-primary-hover: #5275B2;
+  --dm-primary-soft: #EBF1FB;
+  --dm-text: #243247;
+  --dm-text-secondary: #718096;
+  --dm-text-muted: #94A3B8;
+  --dm-border: #E1E8F0;
+  --dm-border-strong: #CBD5E1;
+
+  /* Muted semantic accents */
+  --dm-success: #4F8A72;
+  --dm-success-soft: #EAF4EF;
+  --dm-warning: #B07D3E;
+  --dm-warning-soft: #F9F2E7;
+  --dm-danger: #B85C5C;
+  --dm-danger-soft: #F8ECEC;
+
+  /* Very light shadows */
+  --dm-shadow-subtle: 0 1px 2px rgba(36, 50, 71, 0.04);
+  --dm-shadow-card: 0 1px 3px rgba(36, 50, 71, 0.05), 0 1px 2px rgba(36, 50, 71, 0.03);
+  --dm-shadow-popover: 0 8px 24px rgba(36, 50, 71, 0.08);
+}
+
+.dark {
+  /* Dark Theme — calm slate-blue */
+  --dm-bg: #101827;
+  --dm-sidebar: #131E30;
+  --dm-card: #182438;
+  --dm-surface: #22334C;
+  --dm-accent: #7899CE;
+  --dm-primary: #7899CE;
+  --dm-primary-hover: #8AA7D8;
+  --dm-primary-soft: rgba(120, 153, 206, 0.14);
+  --dm-text: #EDF3FC;
+  --dm-text-secondary: #A8B6CB;
+  --dm-text-muted: #7688A4;
+  --dm-border: #2A3B54;
+  --dm-border-strong: #374B6A;
+
+  --dm-success: #6DB396;
+  --dm-success-soft: rgba(109, 179, 150, 0.14);
+  --dm-warning: #D6A463;
+  --dm-warning-soft: rgba(214, 164, 99, 0.14);
+  --dm-danger: #D97E7E;
+  --dm-danger-soft: rgba(217, 126, 126, 0.14);
+
+  --dm-shadow-subtle: 0 1px 2px rgba(5, 10, 20, 0.25);
+  --dm-shadow-card: 0 1px 3px rgba(5, 10, 20, 0.35);
+  --dm-shadow-popover: 0 10px 28px rgba(5, 10, 20, 0.48);
+}
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: var(--dm-bg);
+    color: var(--dm-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--dm-bg);
+    color: var(--dm-text);
+    min-height: 100vh;
+  }
+
+  * {
+    border-color: var(--dm-border);
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--dm-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Minimal scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--dm-border-strong);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--dm-text-muted);
+}
+
+/* Calm FullCalendar overrides (used in Phase 4) */
+.fc {
+  --fc-border-color: var(--dm-border);
+  --fc-page-bg-color: var(--dm-card);
+  --fc-neutral-bg-color: var(--dm-surface);
+  --fc-today-bg-color: var(--dm-primary-soft);
+  --fc-event-bg-color: var(--dm-primary);
+  --fc-event-border-color: var(--dm-primary);
+  --fc-event-text-color: #FFFFFF;
+  --fc-button-bg-color: var(--dm-surface);
+  --fc-button-border-color: var(--dm-border);
+  --fc-button-text-color: var(--dm-text);
+  --fc-button-hover-bg-color: var(--dm-primary-soft);
+  --fc-button-hover-border-color: var(--dm-accent);
+  --fc-button-active-bg-color: var(--dm-primary);
+  --fc-button-active-border-color: var(--dm-primary);
+  --fc-button-active-text-color: #FFFFFF;
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--dm-text);
+}
+
+.fc .fc-toolbar-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--dm-text);
+}
+
+.fc .fc-button {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  padding: 0.35rem 0.7rem;
+  border-radius: 8px;
+  box-shadow: none !important;
+  text-transform: capitalize;
+}
+
+.fc .fc-col-header-cell-cushion {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--dm-text-secondary);
+  padding: 8px 4px;
+}
+
+.fc .fc-daygrid-day-number {
+  font-size: 0.8125rem;
+  color: var(--dm-text-secondary);
+  padding: 6px 8px;
+}
+
+.fc .fc-daygrid-day.fc-day-today .fc-daygrid-day-number {
+  color: var(--dm-primary);
+  font-weight: 600;
+}
